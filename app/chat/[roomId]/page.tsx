@@ -7,7 +7,7 @@ export default async function RoomPage({
 }: {
   params: { roomId: string }
 }) {
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
   if (!user) return notFound()
