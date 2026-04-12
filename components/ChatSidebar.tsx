@@ -21,7 +21,7 @@ interface Props {
   userId: string
 }
 
-export default function ChatSidebar({ profile, initialRooms, userId }: Props) {
+export default async function ChatSidebar({ profile, initialRooms, userId }: Props) {
   const [rooms, setRooms] = useState<Room[]>(initialRooms)
   const [dark, setDark] = useState(false)
   const [search, setSearch] = useState('')
@@ -29,7 +29,7 @@ export default function ChatSidebar({ profile, initialRooms, userId }: Props) {
   const [showProfile, setShowProfile] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
-  const supabase = createClient()
+  const supabase = await createClient()
 
   useEffect(() => {
     const saved = localStorage.getItem('theme')

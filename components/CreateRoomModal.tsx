@@ -12,7 +12,7 @@ interface Props {
   onCreated: (room: Room) => void
 }
 
-export default function CreateRoomModal({ userId, onClose, onCreated }: Props) {
+export default async function CreateRoomModal({ userId, onClose, onCreated }: Props) {
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
   const [searchUser, setSearchUser] = useState('')
@@ -20,7 +20,7 @@ export default function CreateRoomModal({ userId, onClose, onCreated }: Props) {
   const [searching, setSearching] = useState(false)
   const [invitedUsers, setInvitedUsers] = useState<Profile[]>([])
   const [creating, setCreating] = useState(false)
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const searchForUser = async () => {
     if (!searchUser.trim()) return

@@ -19,7 +19,7 @@ interface Props {
   userId: string
 }
 
-export default function ChatRoom({
+export default async function ChatRoom({
   room, members, initialMessages, currentUser, userId
 }: Props) {
   const [messages, setMessages] = useState<Message[]>(initialMessages)
@@ -31,7 +31,7 @@ export default function ChatRoom({
   const [hasMore, setHasMore] = useState(initialMessages.length >= 50)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const messagesContainerRef = useRef<HTMLDivElement>(null)
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const scrollToBottom = useCallback((behavior: 'smooth' | 'auto' = 'smooth') => {
     messagesEndRef.current?.scrollIntoView({ behavior })

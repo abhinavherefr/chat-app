@@ -21,7 +21,7 @@ const STATUS_OPTIONS = [
   { value: 'offline', label: 'Offline', color: '#6b7280' },
 ] as const
 
-export default function ProfileModal({ profile, userId, onClose }: Props) {
+export default async function ProfileModal({ profile, userId, onClose }: Props) {
   const [displayName, setDisplayName] = useState(profile.display_name)
   const [bio, setBio] = useState(profile.bio || '')
   const [status, setStatus] = useState(profile.status)
@@ -29,7 +29,7 @@ export default function ProfileModal({ profile, userId, onClose }: Props) {
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
-  const supabase = createClient()
+  const supabase = await createClient()
   const router = useRouter()
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {

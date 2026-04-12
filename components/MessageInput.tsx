@@ -19,7 +19,7 @@ interface Props {
   onSent: () => void
 }
 
-export default function MessageInput({ roomId, userId, replyToId, onReplyClear, onSent }: Props) {
+export default async function MessageInput({ roomId, userId, replyToId, onReplyClear, onSent }: Props) {
   const [content, setContent] = useState('')
   const [sending, setSending] = useState(false)
   const [showEmoji, setShowEmoji] = useState(false)
@@ -34,7 +34,7 @@ export default function MessageInput({ roomId, userId, replyToId, onReplyClear, 
   const typingTimeoutRef = useRef<NodeJS.Timeout>()
   const recordingTimerRef = useRef<NodeJS.Timeout>()
 
-  const supabase = createClient()
+  const supabase = await createClient()
 
   // Typing indicator
   const handleTyping = useCallback(async () => {

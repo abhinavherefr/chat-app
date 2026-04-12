@@ -13,11 +13,11 @@ interface Props {
   onJumpTo: (msgId: string) => void
 }
 
-export default function SearchOverlay({ roomId, userId, onClose, onJumpTo }: Props) {
+export default async function SearchOverlay({ roomId, userId, onClose, onJumpTo }: Props) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Message[]>([])
   const [loading, setLoading] = useState(false)
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const search = useCallback(async (q: string) => {
     if (q.trim().length < 2) { setResults([]); return }

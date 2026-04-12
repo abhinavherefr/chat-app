@@ -20,11 +20,11 @@ const STATUS_COLOR: Record<string, string> = {
   offline: '#6b7280',
 }
 
-export default function MembersPanel({ room, members, onClose }: Props) {
+export default async function MembersPanel({ room, members, onClose }: Props) {
   const [searchUser, setSearchUser] = useState('')
   const [foundUser, setFoundUser] = useState<Profile | null>(null)
   const [searching, setSearching] = useState(false)
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const searchForUser = async () => {
     if (!searchUser.trim()) return

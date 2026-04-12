@@ -23,14 +23,14 @@ interface Props {
 
 const QUICK_EMOJIS = ['❤️', '😂', '😮', '👍', '🔥', '😢']
 
-export default function MessageBubble({ message, isOwn, showAvatar, currentUserId, onReply, members }: Props) {
+export default async function MessageBubble({ message, isOwn, showAvatar, currentUserId, onReply, members }: Props) {
   const [showActions, setShowActions] = useState(false)
   const [showEmojiPicker, setShowEmojiPicker] = useState(false)
   const [editing, setEditing] = useState(false)
   const [editContent, setEditContent] = useState(message.content || '')
   const [isPlaying, setIsPlaying] = useState(false)
   const audioRef = useRef<HTMLAudioElement>(null)
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const handleReaction = async (emoji: string) => {
     setShowEmojiPicker(false)
